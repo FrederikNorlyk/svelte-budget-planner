@@ -70,7 +70,7 @@
 		<Navigation.Content>
 			<Navigation.Menu>
 				{#each links as link (link)}
-					{@const Icon = link.icon}
+					{const Icon = $derived(link.icon)}
 
 					<a href={link.href} class={getButtonClass(link.href, true)}>
 						<Icon class={isRailLayout ? 'size-5' : 'size-4'} />
@@ -104,7 +104,7 @@
 		>
 			<Navigation.Menu class="grid auto-cols-fr grid-flow-col gap-2">
 				{#each links as link (link)}
-					{@const Icon = link.icon}
+					{const Icon = $derived(link.icon)}
 
 					<a href={link.href} class={getButtonClass(link.href, false)}>
 						<Icon class="size-5" />

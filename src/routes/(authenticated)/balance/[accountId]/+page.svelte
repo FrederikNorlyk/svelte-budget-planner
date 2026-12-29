@@ -36,7 +36,7 @@
 
 <div class="space-y-3">
 	{#each dates as date, index (index)}
-		{@const expenses = accountBalanceUtil.getExpensesIn(account, date.getMonth())}
+		{const expenses = $derived(accountBalanceUtil.getExpensesIn(account, date.getMonth()))}
 
 		<div class="card-primary space-y-2 p-5">
 			<div class="flex">

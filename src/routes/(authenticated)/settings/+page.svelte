@@ -14,7 +14,7 @@
 		class="space-y-5"
 		method="post"
 		action="?/save"
-		use:enhance={() => {
+		{@attach enhance(() => {
 			isSaving = true;
 
 			return async ({ update }) => {
@@ -25,7 +25,7 @@
 					title: $_('settings.saved')
 				});
 			};
-		}}
+		})}
 	>
 		<NumberField
 			name="income"
