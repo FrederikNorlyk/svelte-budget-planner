@@ -35,7 +35,7 @@
 		<AddButton href={newExpenseUrl} ariaLabel="Add new expense" />
 
 		{#if expensesByTag.size === 1}
-			{@const expenses = expensesByTag.values().next().value ?? []}
+			{const expenses = $derived(expensesByTag.values().next().value ?? [])}
 			{@render expenseList(expenses)}
 		{:else}
 			{#each expensesByTag as [tag, expenses] (tag)}

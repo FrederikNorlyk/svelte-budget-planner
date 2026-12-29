@@ -27,14 +27,14 @@
 	class="space-y-4"
 	method="post"
 	action="?/save"
-	use:enhance={() => {
+	{@attach enhance(() => {
 		isSaving = true;
 
 		return async ({ update }) => {
 			await update();
 			isSaving = false;
 		};
-	}}
+	})}
 >
 	<div class="card-primary space-y-4 p-5">
 		<TextField

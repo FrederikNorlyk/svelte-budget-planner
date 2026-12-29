@@ -26,14 +26,14 @@
 				<form
 					method="post"
 					action="?/delete"
-					use:enhance={() => {
+					{@attach enhance(() => {
 						isSubmitting = true;
 
 						return async ({ update }) => {
 							await update();
 							isSubmitting = false;
 						};
-					}}
+					})}
 				>
 					<Dialog.CloseTrigger class="btn-neutral" type="button" disabled={isSubmitting}>
 						{$_('button.cancel')}
