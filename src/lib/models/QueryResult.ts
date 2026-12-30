@@ -6,8 +6,8 @@ export class QueryResult<T extends object> {
 		return new QueryResult();
 	}
 
-	public static asSuccessResult<T extends object>(content: T) {
-		const result = new QueryResult();
+	public static asSuccessResult<T extends object>(content: T): QueryResult<T> {
+		const result = new QueryResult<T>();
 		result.content = content;
 		return result;
 	}

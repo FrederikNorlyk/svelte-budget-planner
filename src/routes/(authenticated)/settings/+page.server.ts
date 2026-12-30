@@ -1,24 +1,24 @@
 import { SettingsClient } from '#lib/server/clients/SettingsClient.ts';
 import { redirect } from '@sveltejs/kit';
-import type { PageServerLoad } from './$types';
+import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
 	const session = await event.locals.auth();
 
 	if (!session) {
-		redirect(303, '/');
+		throw redirect(303, '/');
 	}
 
 	const settingsClient = new SettingsClient(session.user.id);
 	const settings = await settingsClient.getForCurrentUser();
 
 	return {
-		session: session,
+		session,
 		settings: settings
 	};
 };
 
-export const actions = {
+export const actions: Actions = {
 	save: async ({ request, locals }) => {
 		const data = await request.formData();
 		const income = +(data.get('income') ?? 0);
@@ -32,7 +32,7 @@ export const actions = {
 		const session = await locals.auth();
 
 		if (!session) {
-			redirect(303, '/');
+			throw redirect(303, '/');
 		}
 
 		const client = new SettingsClient(session.user.id);
@@ -43,6 +43,6 @@ export const actions = {
 			userId: session.user.id
 		});
 
-		redirect(303, '/settings');
+		throw redirect(303, '/settings');
 	}
 };

@@ -1,23 +1,23 @@
-import type { Month } from '#lib/enums/Month.ts';
 import type { Expense } from '#lib/models/Expense.ts';
 import { ExpenseClient } from '#lib/server/clients/ExpenseClient.ts';
 import { PaymentDateClient } from '#lib/server/clients/PaymentDateClient.ts';
 import { SettingsClient } from '#lib/server/clients/SettingsClient.ts';
 import PaymentDateValidationUtil from '#lib/util/PaymentDateValidationUtil.ts';
 import { fail, redirect } from '@sveltejs/kit';
+import type { Actions, PageServerLoad } from './$types';
 
-export async function load(event) {
+export const load: PageServerLoad = async (event) => {
 	const session = await event.locals.auth();
 
 	if (!session) {
-		redirect(303, '/');
+		throw redirect(303, '/');
 	}
 
 	const expenseClient = new ExpenseClient(session.user.id);
 	const id = +event.params.expenseId;
 
 	if (Number.isNaN(id)) {
-		redirect(303, '/accounts/' + event.params.accountId);
+		throw redirect(303, '/accounts/' + event.params.accountId);
 	}
 
 	let expense: Expense | null = null;
@@ -26,34 +26,41 @@ export async function load(event) {
 		const expenses = await expenseClient.listAllExpanded({ ids: [id] });
 
 		if (expenses.length === 0) {
-			redirect(303, '/accounts/' + event.params.accountId);
+			throw redirect(303, '/accounts/' + event.params.accountId);
 		}
 
 		expense = expenses[0];
 	}
 
 	return {
-		session: session,
+		session,
 		expense: expense,
 		tags: await expenseClient.listAllTags()
 	};
-}
+};
 
-export const actions = {
+export const actions: Actions = {
 	save: async ({ request, params, locals }) => {
 		const session = await locals.auth();
 
 		if (!session) {
-			redirect(303, '/');
+			throw redirect(303, '/');
 		}
 
 		const data = await request.formData();
-		const name = data.get('name')?.toString();
-		const amount = +(data.get('amount')?.toString() || '');
+		const nameValue = data.get('name');
+		const name = typeof nameValue === 'string' ? nameValue : null;
+		const amountValue = data.get('amount');
+		const amount = typeof amountValue === 'string' ? Number(amountValue) : NaN;
 		const isEnabled = !!data.get('isEnabled');
 		const isShared = data.get('isShared') == 'true';
-		const monthNumbers: number[] = data.getAll('month').map(Number);
-		const months: Month[] = monthNumbers.map((month) => month as Month);
+		const months = data.getAll('month').map((value) => {
+			if (typeof value !== 'string' || value.trim() === '') {
+				return Number.NaN;
+			}
+
+			return Number(value);
+		});
 
 		if (name == null || amount == 0 || Number.isNaN(amount)) {
 			return fail(400, { error: 'expense.error.requiredFields' });
@@ -77,7 +84,8 @@ export const actions = {
 			}
 		}
 
-		const tag = data.get('tag')?.toString().trim() ?? null;
+		const tagValue = data.get('tag');
+		const tag = typeof tagValue === 'string' ? tagValue.trim() : null;
 
 		const expenseClient = new ExpenseClient(session.user.id);
 
@@ -110,26 +118,35 @@ export const actions = {
 			await paymentDateClient.deleteAllBelongingTo(id);
 		}
 
-		for (const month of months) {
-			const createdPaymentDate = await paymentDateClient.create({
-				userIds: userIds,
-				expenseId: newExpense.id,
-				month: +month
-			});
+		const paymentDateCreationFailed = await months.reduce(
+			async (previousCreationFailed, month) => {
+				if (await previousCreationFailed) {
+					return true;
+				}
 
-			if (createdPaymentDate == null) {
-				return fail(400, { error: 'Could not create payment date' });
-			}
+				const createdPaymentDate = await paymentDateClient.create({
+					userIds: userIds,
+					expenseId: newExpense.id,
+					month
+				});
+
+				return createdPaymentDate == null;
+			},
+			Promise.resolve(false)
+		);
+
+		if (paymentDateCreationFailed) {
+			return fail(400, { error: 'Could not create payment date' });
 		}
 
-		redirect(303, '/accounts/' + params.accountId);
+		throw redirect(303, '/accounts/' + params.accountId);
 	},
 
 	delete: async ({ params, locals }) => {
 		const session = await locals.auth();
 
 		if (!session) {
-			redirect(303, '/');
+			throw redirect(303, '/');
 		}
 
 		const client = new ExpenseClient(session.user.id);
@@ -140,6 +157,6 @@ export const actions = {
 			return fail(400, { error: result.getError() });
 		}
 
-		redirect(303, '/accounts/' + params.accountId);
+		throw redirect(303, '/accounts/' + params.accountId);
 	}
 };

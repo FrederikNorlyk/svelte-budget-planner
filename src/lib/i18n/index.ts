@@ -6,7 +6,7 @@ const defaultLocale = 'en';
 register('en', () => import('./locales/en.json'));
 register('da', () => import('./locales/da.json'));
 
-init({
+void init({
 	fallbackLocale: defaultLocale,
 	initialLocale: browser ? globalThis.navigator.language : defaultLocale
 });

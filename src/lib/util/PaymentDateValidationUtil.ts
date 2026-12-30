@@ -1,10 +1,16 @@
-import type { Month } from '#lib/enums/Month.ts';
-
 export default class PaymentDateValidationUtil {
-	public static validateCombination(months: Month[]): boolean {
+	public static validateCombination(months: number[]): boolean {
 		const validLengths = [0, 1, 2, 4, 12];
 
 		if (!validLengths.includes(months.length)) {
+			return false;
+		}
+
+		if (
+			!months.every(
+				(month) => Number.isInteger(month) && month >= 0 && month < 12
+			)
+		) {
 			return false;
 		}
 
@@ -18,7 +24,7 @@ export default class PaymentDateValidationUtil {
 		}
 
 		// Sort the months numerically
-		const sortedMonths = months.slice().sort((a, b) => a - b);
+		const sortedMonths = months.toSorted((a, b) => a - b);
 
 		// Calculate the difference between consecutive months (consider circular wrap-around)
 		const differences = new Set<number>();

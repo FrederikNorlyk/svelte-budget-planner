@@ -162,7 +162,9 @@ export class AccountBalanceUtil {
 				continue;
 			}
 
-			const isInMonth = expense.paymentDates.some((d) => d.month === month);
+			const isInMonth = expense.paymentDates.some(
+				(paymentDate) => paymentDate.month === month.valueOf()
+			);
 
 			if (isInMonth) {
 				expenses.push(expense);

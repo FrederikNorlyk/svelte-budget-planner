@@ -5,12 +5,13 @@ import { RecordType } from '#lib/models/SearchResult.ts';
 import { AccountClient } from '#lib/server/clients/AccountClient.ts';
 import { ExpenseClient } from '#lib/server/clients/ExpenseClient.ts';
 import { resolve } from '$app/paths';
-import { redirect, type RequestEvent } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
+import type { RequestHandler } from './$types';
 
-export const GET = async (request: RequestEvent) => {
+export const GET: RequestHandler = async (request) => {
 	const session = await request.locals.auth();
 	if (!session) {
-		redirect(303, '/');
+		throw redirect(303, '/');
 	}
 
 	const query = request.url.searchParams.get('q') ?? '';
@@ -40,9 +41,9 @@ export const GET = async (request: RequestEvent) => {
 		...expenseResults,
 		...tagResults
 	];
-	results.sort((r1, r2) => r1.name.localeCompare(r2.name));
-
-	return Response.json(results);
+	return Response.json(
+		results.toSorted((r1, r2) => r1.name.localeCompare(r2.name))
+	);
 };
 
 function accountToSearchResult(account: Account): SearchResult {

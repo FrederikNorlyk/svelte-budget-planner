@@ -16,7 +16,8 @@
 		"test": "vitest",
 		"test:e2e": "playwright test",
 		"coverage": "vitest run --coverage",
-		"lint": "eslint .",
+		"lint": "svelte-kit sync && oxlint",
+		"lint:fix": "svelte-kit sync && oxlint --fix",
 		"fmt": "oxfmt",
 		"fmt:check": "oxfmt --check",
 		"prepare": "husky",
@@ -36,8 +37,6 @@
 		"svelte-i18n": "^4.0.1"
 	},
 	"devDependencies": {
-		"@eslint/compat": "^2.1.1",
-		"@eslint/js": "^10.0.1",
 		"@playwright/test": "^1.66.1",
 		"@skeletonlabs/skeleton": "^5.0.7",
 		"@skeletonlabs/skeleton-svelte": "^5.0.7",
@@ -52,24 +51,23 @@
 		"dotenv-expand": "^1000.0.0",
 		"drizzle-kit": "^0.31.11",
 		"drizzle-orm": "^0.45.4",
-		"eslint": "^10.17.0",
-		"eslint-config-prettier": "^10.2.0",
-		"eslint-plugin-svelte": "^3.24.1",
 		"globals": "^17.15.1",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.7.1",
 		"oxfmt": "^0.85.0",
+		"oxlint": "^1.100.0",
 		"svelte": "^5.63.0",
 		"svelte-check": "^4.8.2",
 		"tailwindcss": "^4.3.5",
 		"tslib": "^2.9.1",
+		"tsrs": "^7.1.0",
 		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.77.0",
 		"vite": "^8.4.5",
 		"vitest": "^5.1.2"
 	},
 	"lint-staged": {
-		"*": "oxfmt --no-error-on-unmatched-pattern"
+		"*": "oxfmt --no-error-on-unmatched-pattern",
+		"*.{js,jsx,ts,tsx,mjs,cjs}": "pnpm lint"
 	},
 	"engines": {
 		"node": "24.x"

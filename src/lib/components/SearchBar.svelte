@@ -27,11 +27,7 @@
 	}
 
 	function focusFirstSearchResult() {
-		const validSearchListElements = searchListDomElements.filter(
-			(element) => element != null
-		);
-
-		validSearchListElements[0]?.focus();
+		searchListDomElements.find((element) => element != null)?.focus();
 	}
 
 	function focusLastSearchResult() {
