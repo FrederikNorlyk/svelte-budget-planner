@@ -2,6 +2,7 @@
   <dictionary name="project">
     <words>
       <w>PostgreSQL</w>
+      <w>oxfmt</w>
     </words>
   </dictionary>
 </component>

@@ -21,7 +21,9 @@
 
 	const expensesByTag = $derived(
 		Map.groupBy(
-			[...account.expenses].sort((a, b) => (a.tag ?? '').localeCompare(b.tag ?? '')),
+			[...account.expenses].sort((a, b) =>
+				(a.tag ?? '').localeCompare(b.tag ?? '')
+			),
 			(expense) => expense.tag ?? ''
 		)
 	);
@@ -41,7 +43,7 @@
 			{#each expensesByTag as [tag, expenses] (tag)}
 				<Collapsible defaultOpen={true} class="items-start">
 					<Collapsible.Trigger
-						class="hover:preset-tonal btn-secondary"
+						class="btn-secondary hover:preset-tonal"
 						aria-label={`Expand the group called "${tag}"`}
 					>
 						{#if tag}
@@ -62,7 +64,7 @@
 	</section>
 
 	<div
-		class="card bg-surface-100-900 mt-9 grid grid-cols-1 gap-3 p-10 md:grid-cols-2 md:p-0 xl:grid-cols-3"
+		class="mt-9 grid grid-cols-1 gap-3 card bg-surface-100-900 p-10 md:grid-cols-2 md:p-0 xl:grid-cols-3"
 	>
 		<AmountCard text="total" amount={account.monthlyAmountWithTotalShared} />
 		<div class="hidden xl:block"></div>

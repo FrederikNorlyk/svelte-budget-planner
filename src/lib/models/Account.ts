@@ -7,10 +7,13 @@ export class Account {
 	private _expenses: Expense[];
 
 	constructor(
-		record: InferSelectModel<typeof accounts> & { expenses?: InferSelectModel<typeof expenses>[] }
+		record: InferSelectModel<typeof accounts> & {
+			expenses?: InferSelectModel<typeof expenses>[];
+		}
 	) {
 		this.record = record;
-		this._expenses = record.expenses?.map((expense) => new Expense(expense)) ?? [];
+		this._expenses =
+			record.expenses?.map((expense) => new Expense(expense)) ?? [];
 	}
 
 	public get id() {

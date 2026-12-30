@@ -44,7 +44,12 @@
 		/>
 	</span>
 	<div>
-		<button {disabled} onclick={removeSelf} type="button" class="btn-error btn-icon mt-6">
+		<button
+			{disabled}
+			onclick={removeSelf}
+			type="button"
+			class="btn-error mt-6 btn-icon"
+		>
 			<X />
 		</button>
 	</div>

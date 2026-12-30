@@ -3,7 +3,14 @@ import { QueryResult } from '#lib/models/QueryResult.ts';
 import { DatabaseClient } from '#lib/server/clients/DatabaseClient.ts';
 import { accounts, expenses } from '#lib/server/db/schema.ts';
 import { NeonDbError } from '@neondatabase/serverless';
-import { and, eq, inArray, type InferInsertModel, like, sql } from 'drizzle-orm';
+import {
+	and,
+	eq,
+	inArray,
+	type InferInsertModel,
+	like,
+	sql
+} from 'drizzle-orm';
 
 type SearchCriteria = { ids?: number[]; expense?: { isEnabled?: boolean } };
 
@@ -22,8 +29,13 @@ export class AccountClient extends DatabaseClient {
 	 * @param account the account to insert
 	 * @returns the newly created account
 	 */
-	public async create(account: InferInsertModel<typeof accounts>): Promise<Account> {
-		const returned = await this.getDatabase().insert(accounts).values(account).returning();
+	public async create(
+		account: InferInsertModel<typeof accounts>
+	): Promise<Account> {
+		const returned = await this.getDatabase()
+			.insert(accounts)
+			.values(account)
+			.returning();
 
 		return new Account(returned[0]);
 	}
@@ -35,7 +47,10 @@ export class AccountClient extends DatabaseClient {
 	 * @param account the account values to update
 	 * @returns the updated account
 	 */
-	public async update(id: number, account: InferInsertModel<typeof accounts>): Promise<Account> {
+	public async update(
+		id: number,
+		account: InferInsertModel<typeof accounts>
+	): Promise<Account> {
 		const returned = await this.getDatabase()
 			.update(accounts)
 			.set(account)
@@ -108,7 +123,9 @@ export class AccountClient extends DatabaseClient {
 	 *
 	 * @returns accounts with expenses and their payment dates
 	 */
-	public async listAllExpanded(criteria: SearchCriteria | null = null): Promise<Account[]> {
+	public async listAllExpanded(
+		criteria: SearchCriteria | null = null
+	): Promise<Account[]> {
 		const conditions = [this.isUserIn(accounts.userIds)];
 
 		if (criteria?.ids) {

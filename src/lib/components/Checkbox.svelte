@@ -10,6 +10,12 @@
 </script>
 
 <label class="flex items-center space-x-2">
-	<input class="checkbox" type="checkbox" {name} bind:checked={value} {disabled} />
+	<input
+		class="checkbox"
+		type="checkbox"
+		{name}
+		bind:checked={value}
+		{disabled}
+	/>
 	<span>{label}</span>
 </label>

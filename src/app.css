@@ -17,19 +17,19 @@ input[role='combobox'] {
 
 @layer components {
 	.btn-primary {
-		@apply preset-filled btn bg-primary-400-600;
+		@apply btn preset-filled bg-primary-400-600;
 	}
 
 	.btn-neutral {
-		@apply preset-filled btn bg-neutral-400;
+		@apply btn preset-filled bg-neutral-400;
 	}
 
 	.btn-secondary {
-		@apply preset-filled btn bg-secondary-400-600;
+		@apply btn preset-filled bg-secondary-400-600;
 	}
 
 	.btn-tertiary {
-		@apply preset-filled btn bg-tertiary-400-600;
+		@apply btn preset-filled bg-tertiary-400-600;
 	}
 
 	.btn-error {
@@ -41,7 +41,7 @@ input[role='combobox'] {
 	}
 
 	.card-primary.clickable {
-		@apply hover:bg-primary-200-800 transition-colors duration-200;
+		@apply transition-colors duration-200 hover:bg-primary-200-800;
 	}
 
 	.text-neutral {

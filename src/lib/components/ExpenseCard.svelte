@@ -13,9 +13,13 @@
 	const { expense }: Props = $props();
 
 	const accountBalanceUtil = new AccountBalanceUtil();
-	const nextPaymentDate = $derived(accountBalanceUtil.getNextPaymentDateForExpense(expense));
+	const nextPaymentDate = $derived(
+		accountBalanceUtil.getNextPaymentDateForExpense(expense)
+	);
 	const monthlyAmount = $derived(expense.monthlyAmount);
-	const amount = $derived(expense.isShared ? expense.amount / 2 : expense.amount);
+	const amount = $derived(
+		expense.isShared ? expense.amount / 2 : expense.amount
+	);
 
 	const paymentFrequency = $derived.by(() => {
 		const numberOfPaymentDates = expense.paymentDates.length;
@@ -62,7 +66,9 @@
 		{#if expense.isMonthlyExpense}
 			<small class="text-neutral">/{$_('month')}</small>
 		{:else}
-			<small class="text-neutral">{AmountUtil.localizeDecimal(monthlyAmount)}/{$_('month')}</small>
+			<small class="text-neutral">
+				{AmountUtil.localizeDecimal(monthlyAmount)}/{$_('month')}
+			</small>
 		{/if}
 	</div>
 </a>

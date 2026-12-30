@@ -39,7 +39,9 @@
 		items = options;
 	};
 
-	const onInputValueChange: ComboboxRootProps['onInputValueChange'] = (event) => {
+	const onInputValueChange: ComboboxRootProps['onInputValueChange'] = (
+		event
+	) => {
 		const filtered = options.filter((option) =>
 			option.value.toLowerCase().includes(event.inputValue.toLowerCase())
 		);

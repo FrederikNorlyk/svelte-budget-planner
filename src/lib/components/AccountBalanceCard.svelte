@@ -13,19 +13,23 @@
 
 	const { account }: Props = $props();
 	const accountBalanceUtil = new AccountBalanceUtil();
-	const nextPaymentDate = $derived(accountBalanceUtil.getNextPaymentDate(account));
+	const nextPaymentDate = $derived(
+		accountBalanceUtil.getNextPaymentDate(account)
+	);
 </script>
 
 <a
 	class="group card-primary clickable p-10"
-	href={resolve('/(authenticated)/balance/[accountId]', { accountId: String(account.id) })}
+	href={resolve('/(authenticated)/balance/[accountId]', {
+		accountId: String(account.id)
+	})}
 	aria-label="Open the balance overview of the account {account.name}"
 >
 	<div class="flex">
 		<h2 class="grow text-2xl">{account.name}</h2>
 
 		<CircleArrowRight
-			class="text-primary-400-600 group-hover:text-primary-600-400 ml-2 h-8 w-8 flex-none"
+			class="ml-2 h-8 w-8 flex-none text-primary-400-600 group-hover:text-primary-600-400"
 		/>
 	</div>
 	<div class="flex">

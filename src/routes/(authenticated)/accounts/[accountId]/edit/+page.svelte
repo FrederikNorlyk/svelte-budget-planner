@@ -55,7 +55,9 @@
 	</div>
 
 	<ButtonGroup>
-		<button disabled={isSaving} class="btn-primary basis-1/4">{$_('button.save')}</button>
+		<button disabled={isSaving} class="btn-primary basis-1/4">
+			{$_('button.save')}
+		</button>
 
 		{#if account != null}
 			<DeleteDialog

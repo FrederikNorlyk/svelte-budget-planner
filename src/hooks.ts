@@ -7,8 +7,14 @@ import type { Transport } from '@sveltejs/kit/hooks';
 export const transport: Transport = {
 	Account: {
 		encode: (account) =>
-			account instanceof Account && [account.id, account.userIds, account.name, account.expenses],
-		decode: ([id, userIds, name, expenses]) => new Account({ id, userIds, name, expenses })
+			account instanceof Account && [
+				account.id,
+				account.userIds,
+				account.name,
+				account.expenses
+			],
+		decode: ([id, userIds, name, expenses]) =>
+			new Account({ id, userIds, name, expenses })
 	},
 	Expense: {
 		encode: (expense) =>
@@ -24,7 +30,17 @@ export const transport: Transport = {
 				expense.paymentDates
 			],
 
-		decode: ([id, name, amount, tag, accountId, isEnabled, isShared, userIds, paymentDates]) =>
+		decode: ([
+			id,
+			name,
+			amount,
+			tag,
+			accountId,
+			isEnabled,
+			isShared,
+			userIds,
+			paymentDates
+		]) =>
 			new Expense({
 				id,
 				name,

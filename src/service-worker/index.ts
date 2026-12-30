@@ -10,8 +10,12 @@ const CACHE = `cache-${version}`;
 // base path, so resolve them to absolute pathnames that can be matched
 // against `url.pathname` in the `fetch` handler
 const ASSETS: string[] = [
-	...immutable.map((asset) => resolve(asset.path as import('$app/types').PathnameWithSearchOrHash)), // the Vite output
-	...assets.map((asset) => resolve(asset.path as import('$app/types').PathnameWithSearchOrHash)) // everything in `static`
+	...immutable.map((asset) =>
+		resolve(asset.path as import('$app/types').PathnameWithSearchOrHash)
+	), // the Vite output
+	...assets.map((asset) =>
+		resolve(asset.path as import('$app/types').PathnameWithSearchOrHash)
+	) // everything in `static`
 ];
 
 self.addEventListener('install', (event) => {
@@ -61,7 +65,10 @@ self.addEventListener('fetch', (event) => {
 		try {
 			const response = await fetch(event.request);
 
-			if (response.status === 200 && !response.headers.get('cache-control')?.includes('no-store')) {
+			if (
+				response.status === 200 &&
+				!response.headers.get('cache-control')?.includes('no-store')
+			) {
 				// ...and cache responses in the background for next time....
 
 				void cache.put(event.request, response.clone());

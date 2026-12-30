@@ -13,8 +13,13 @@ export class PaymentDateClient extends DatabaseClient {
 	 * @param paymentDate the payment date to create
 	 * @returns the newly created payment date
 	 */
-	public async create(paymentDate: InferInsertModel<typeof paymentDates>): Promise<PaymentDate> {
-		const returned = await this.getDatabase().insert(paymentDates).values(paymentDate).returning();
+	public async create(
+		paymentDate: InferInsertModel<typeof paymentDates>
+	): Promise<PaymentDate> {
+		const returned = await this.getDatabase()
+			.insert(paymentDates)
+			.values(paymentDate)
+			.returning();
 
 		return new PaymentDate(returned[0]);
 	}
@@ -27,6 +32,8 @@ export class PaymentDateClient extends DatabaseClient {
 	public async deleteAllBelongingTo(id: number) {
 		await this.getDatabase()
 			.delete(paymentDates)
-			.where(and(eq(paymentDates.expenseId, id), this.isUserIn(paymentDates.userIds)));
+			.where(
+				and(eq(paymentDates.expenseId, id), this.isUserIn(paymentDates.userIds))
+			);
 	}
 }

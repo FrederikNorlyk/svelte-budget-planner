@@ -27,22 +27,24 @@
 
 <main class="flex min-h-screen items-center justify-center p-4 sm:p-6 md:p-8">
 	<section
-		class="card-primary border-surface-200-800 flex w-full max-w-md flex-col items-center rounded-2xl border p-6 text-center shadow-xl sm:p-8 md:p-10"
+		class="card-primary flex w-full max-w-md flex-col items-center rounded-2xl border border-surface-200-800 p-6 text-center shadow-xl sm:p-8 md:p-10"
 	>
 		<div
-			class="bg-primary-500/10 text-primary-500 mb-4 flex size-14 items-center justify-center rounded-2xl shadow-xs"
+			class="mb-4 flex size-14 items-center justify-center rounded-2xl bg-primary-500/10 text-primary-500 shadow-xs"
 		>
 			<Landmark class="size-7" />
 		</div>
 
-		<h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Budget planner</h1>
+		<h1 class="text-2xl font-bold tracking-tight sm:text-3xl">
+			Budget planner
+		</h1>
 		<p class="text-neutral mt-2 text-sm sm:text-base">
 			Sign in to manage your budget and track expenses
 		</p>
 
 		{#if errorMessage}
 			<div
-				class="bg-error-500/10 border-error-500/30 text-error-500 mt-4 w-full rounded-lg border p-3 text-center text-sm"
+				class="mt-4 w-full rounded-lg border border-error-500/30 bg-error-500/10 p-3 text-center text-sm text-error-500"
 				role="alert"
 			>
 				{errorMessage}
@@ -66,11 +68,11 @@
 				<span>Sign in with GitHub</span>
 			</button>
 
-			<div class="border-surface-200-800 mt-6 w-full border-t pt-4">
+			<div class="mt-6 w-full border-t border-surface-200-800 pt-4">
 				<form method="POST" action="?/demo" class="w-full">
 					<button
 						type="submit"
-						class="text-neutral hover:text-surface-900-100 cursor-pointer text-xs transition-colors duration-150 hover:underline disabled:opacity-50 sm:text-sm"
+						class="text-neutral cursor-pointer text-xs transition-colors duration-150 hover:text-surface-900-100 hover:underline disabled:opacity-50 sm:text-sm"
 						disabled={isSigningIn}
 					>
 						Sign in as a demo user

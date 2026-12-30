@@ -45,14 +45,17 @@
 
 	// Detect if the app is running as a progressive web app
 	const isPWA =
-		typeof window !== 'undefined' && window.matchMedia('(display-mode: standalone)').matches;
+		typeof window !== 'undefined' &&
+		window.matchMedia('(display-mode: standalone)').matches;
 
 	function toggleLayout() {
 		isRailLayout = !isRailLayout;
 	}
 
 	function getButtonClass(href: string, isSidebar: boolean) {
-		const selectedClass = currentUrl.startsWith(href) ? 'bg-secondary-100-900' : '';
+		const selectedClass = currentUrl.startsWith(href)
+			? 'bg-secondary-100-900'
+			: '';
 
 		if (isSidebar) {
 			return currentAnchor + ' ' + selectedClass;

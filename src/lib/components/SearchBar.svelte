@@ -27,13 +27,17 @@
 	}
 
 	function focusFirstSearchResult() {
-		const validSearchListElements = searchListDomElements.filter((element) => element != null);
+		const validSearchListElements = searchListDomElements.filter(
+			(element) => element != null
+		);
 
 		validSearchListElements[0]?.focus();
 	}
 
 	function focusLastSearchResult() {
-		const validSearchListElements = searchListDomElements.filter((element) => element != null);
+		const validSearchListElements = searchListDomElements.filter(
+			(element) => element != null
+		);
 		validSearchListElements.at(-1)?.focus();
 	}
 

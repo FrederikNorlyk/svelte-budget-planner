@@ -12,7 +12,9 @@
 
 <div class="space-y-6">
 	<div class="dm:mr-60 relative mt-5 mr-20 md:ml-20">
-		<p class="bg-surface-200-800 text-surface-contrast-200-800 rounded-xl p-5 pl-10 shadow-lg">
+		<p
+			class="rounded-xl bg-surface-200-800 p-5 pl-10 text-surface-contrast-200-800 shadow-lg"
+		>
 			{$_(question)}
 		</p>
 	</div>
