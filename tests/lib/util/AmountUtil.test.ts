@@ -1,5 +1,5 @@
 import { AmountUtil } from '#lib/util/AmountUtil.ts';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'vite-plus/test';
 
 describe('Tests for AmountUtil', () => {
 	test('Test for localize', () => {
