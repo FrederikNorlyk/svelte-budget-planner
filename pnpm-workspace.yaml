@@ -7,3 +7,6 @@ catalog:
 overrides:
   vite@*: 'catalog:'
   vitest@*: 'catalog:'
+allowBuilds:
+  es5-ext: true
+  esbuild: true
