@@ -1,7 +1,12 @@
 import { Settings } from '#lib/models/Settings.ts';
 import { DatabaseClient } from '#lib/server/clients/DatabaseClient.ts';
 import { settings } from '#lib/server/db/schema.ts';
-import { and, eq, type InferInsertModel, type InferSelectModel } from 'drizzle-orm';
+import {
+	and,
+	eq,
+	type InferInsertModel,
+	type InferSelectModel
+} from 'drizzle-orm';
 
 /**
  * Client for querying payment dates in the database.
@@ -13,13 +18,21 @@ export class SettingsClient extends DatabaseClient {
 	 * @param setting the settings entry to create
 	 * @returns the newly created settings entry
 	 */
-	private async create(setting: InferInsertModel<typeof settings>): Promise<Settings> {
-		const returned = await this.getDatabase().insert(settings).values(setting).returning();
+	private async create(
+		setting: InferInsertModel<typeof settings>
+	): Promise<Settings> {
+		const returned = await this.getDatabase()
+			.insert(settings)
+			.values(setting)
+			.returning();
 
 		return new Settings(returned[0]);
 	}
 
-	public async update(id: number, setting: InferInsertModel<typeof settings>): Promise<Settings> {
+	public async update(
+		id: number,
+		setting: InferInsertModel<typeof settings>
+	): Promise<Settings> {
 		const returned = await this.getDatabase()
 			.update(settings)
 			.set(setting)

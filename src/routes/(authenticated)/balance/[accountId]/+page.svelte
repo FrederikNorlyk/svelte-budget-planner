@@ -36,12 +36,18 @@
 
 <div class="space-y-3">
 	{#each dates as date, index (index)}
-		{const expenses = $derived(accountBalanceUtil.getExpensesIn(account, date.getMonth()))}
+		{const expenses = $derived(
+			accountBalanceUtil.getExpensesIn(account, date.getMonth())
+		)}
 
 		<div class="card-primary space-y-2 p-5">
 			<div class="flex">
-				<h1 class="grow text-xl capitalize">{DateUtil.getMonthName(date.getMonth())}</h1>
-				<h1 class="text-xl">{AmountUtil.localizeDecimal(monthAmounts[index])}</h1>
+				<h1 class="grow text-xl capitalize">
+					{DateUtil.getMonthName(date.getMonth())}
+				</h1>
+				<h1 class="text-xl">
+					{AmountUtil.localizeDecimal(monthAmounts[index])}
+				</h1>
 			</div>
 
 			<div class="space-y-1">
@@ -52,7 +58,9 @@
 					</div>
 				{/each}
 
-				<div class="text-shadow-surface-contrast-400-600 flex space-x-1 opacity-40">
+				<div
+					class="flex space-x-1 opacity-40 text-shadow-surface-contrast-400-600"
+				>
 					<p>
 						+{AmountUtil.localizeDecimal(
 							accountBalanceUtil.getMonthlyBudgetTransferAmount(account)

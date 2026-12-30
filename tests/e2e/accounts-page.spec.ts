@@ -28,7 +28,9 @@ test('add and edit an account', async ({ page }) => {
 	await card.click();
 	const expensesPage = new ExpensesPage(page, accountName);
 	const noEntriesComponent = expensesPage.getNoEntriesComponent();
-	await expect(noEntriesComponent.topComment).toHaveText('It seems that I have no expenses...');
+	await expect(noEntriesComponent.topComment).toHaveText(
+		'It seems that I have no expenses...'
+	);
 	await expect(noEntriesComponent.bottomComment).toBeVisible();
 
 	/*

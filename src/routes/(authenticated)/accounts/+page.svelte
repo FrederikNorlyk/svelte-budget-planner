@@ -14,7 +14,9 @@
 	);
 	const remainder = $derived(settings.income - totalMonthlyAmount);
 
-	const newAccountUrl = resolve('/(authenticated)/accounts/[accountId]/edit', { accountId: '0' });
+	const newAccountUrl = resolve('/(authenticated)/accounts/[accountId]/edit', {
+		accountId: '0'
+	});
 </script>
 
 {#if accounts.length === 0}
@@ -29,7 +31,9 @@
 		<AddButton href={newAccountUrl} ariaLabel="New account" />
 	</div>
 
-	<div class="card-primary mt-9 grid grid-cols-1 gap-3 p-10 md:grid-cols-2 md:p-0 xl:grid-cols-3">
+	<div
+		class="card-primary mt-9 grid grid-cols-1 gap-3 p-10 md:grid-cols-2 md:p-0 xl:grid-cols-3"
+	>
 		<AmountCard text="total" amount={totalMonthlyAmount} />
 		<div class="hidden xl:block"></div>
 		<AmountCard text="remainderAfterExpenses" amount={remainder} />

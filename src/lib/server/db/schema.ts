@@ -87,7 +87,10 @@ export const settings = pgTable(
 		}),
 		userId: varchar('user_id', { length: 255 }).notNull(),
 		locale: varchar({ length: 255 }).default('en').notNull(),
-		income: numeric({ precision: 10, scale: 2 }).default('0.00').$type<number>().notNull(),
+		income: numeric({ precision: 10, scale: 2 })
+			.default('0.00')
+			.$type<number>()
+			.notNull(),
 		partnerId: varchar('partner_id', { length: 255 })
 	},
 	(table) => [unique('settings_user_id_key').on(table.userId)]

@@ -34,7 +34,11 @@ describe('Tests for the Account model', () => {
 	});
 });
 
-function createExpense(amount: number, months: Month[], isEnabled: boolean = true) {
+function createExpense(
+	amount: number,
+	months: Month[],
+	isEnabled: boolean = true
+) {
 	const expense = new Expense({
 		id: 0,
 		name: 'Test',

@@ -51,15 +51,22 @@ export class AccountBalanceUtil {
 				continue;
 			}
 
-			const nextPaymentDate = this.getNextPaymentDateForExpenseAfter(expense, date);
+			const nextPaymentDate = this.getNextPaymentDateForExpenseAfter(
+				expense,
+				date
+			);
 
 			if (nextPaymentDate == null) {
 				continue;
 			}
 
-			const remainingNumberOfTransfers = DateUtil.getMonthsBetween(date, nextPaymentDate);
+			const remainingNumberOfTransfers = DateUtil.getMonthsBetween(
+				date,
+				nextPaymentDate
+			);
 			const monthlyAmount = expense.monthlyAmountWithTotalShared;
-			const amountNotYetTransferred = monthlyAmount * remainingNumberOfTransfers;
+			const amountNotYetTransferred =
+				monthlyAmount * remainingNumberOfTransfers;
 			const amount = expense.amount - amountNotYetTransferred;
 			accountBalance += Math.ceil(amount);
 		}
@@ -112,7 +119,10 @@ export class AccountBalanceUtil {
 	 * @param startDate the date which the expense must occur after
 	 * @returns the next date when a payment will occur, or NULL
 	 */
-	public getNextPaymentDateForExpenseAfter(expense: Expense, startDate: Date): Date | null {
+	public getNextPaymentDateForExpenseAfter(
+		expense: Expense,
+		startDate: Date
+	): Date | null {
 		this.floorDate(startDate);
 		let nextPaymentDate: Date | null = null;
 		const thisYear = startDate.getFullYear();

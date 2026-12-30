@@ -133,7 +133,10 @@ function createYearlyExpense() {
 
 function createHalfYearlyExpense() {
 	const expense = createExpense();
-	expense.paymentDates = [createPaymentDate(Month.JANUARY), createPaymentDate(Month.JULY)];
+	expense.paymentDates = [
+		createPaymentDate(Month.JANUARY),
+		createPaymentDate(Month.JULY)
+	];
 	return expense;
 }
 
@@ -161,5 +164,10 @@ function createExpense() {
 }
 
 function createPaymentDate(month: Month) {
-	return new PaymentDate({ id: 0, userIds: ['user2'], expenseId: 0, month: month });
+	return new PaymentDate({
+		id: 0,
+		userIds: ['user2'],
+		expenseId: 0,
+		month: month
+	});
 }

@@ -122,7 +122,12 @@ describe('Tests for getCurrentAmount', () => {
 				month: Month.JANUARY,
 				userIds: userIds
 			}),
-			new PaymentDate({ id: 2, expenseId: 1, month: Month.JULY, userIds: userIds })
+			new PaymentDate({
+				id: 2,
+				expenseId: 1,
+				month: Month.JULY,
+				userIds: userIds
+			})
 		];
 
 		const account = createAccountWithPaymentDates(600, paymentDates);
@@ -157,9 +162,24 @@ describe('Tests for getCurrentAmount', () => {
 				month: Month.JANUARY,
 				userIds: userIds
 			}),
-			new PaymentDate({ id: 1, expenseId: 1, month: Month.APRIL, userIds: userIds }),
-			new PaymentDate({ id: 2, expenseId: 1, month: Month.JULY, userIds: userIds }),
-			new PaymentDate({ id: 2, expenseId: 1, month: Month.OCTOBER, userIds: userIds })
+			new PaymentDate({
+				id: 1,
+				expenseId: 1,
+				month: Month.APRIL,
+				userIds: userIds
+			}),
+			new PaymentDate({
+				id: 2,
+				expenseId: 1,
+				month: Month.JULY,
+				userIds: userIds
+			}),
+			new PaymentDate({
+				id: 2,
+				expenseId: 1,
+				month: Month.OCTOBER,
+				userIds: userIds
+			})
 		];
 
 		const account = createAccountWithPaymentDates(500, paymentDates);
@@ -775,15 +795,26 @@ describe('Test for getAccountBalanceOn', () => {
 				createExpenseOn(100, []),
 				createExpenseOn(1200, [Month.JANUARY]), //1100
 				createExpenseOn(600, [Month.JANUARY, Month.JULY]), //500
-				createExpenseOn(300, [Month.FEBRUARY, Month.MAY, Month.AUGUST, Month.NOVEMBER]) //100
+				createExpenseOn(300, [
+					Month.FEBRUARY,
+					Month.MAY,
+					Month.AUGUST,
+					Month.NOVEMBER
+				]) //100
 			]
 		});
 
 		const util = new AccountBalanceUtil();
-		let amount = util.getAccountBalanceOn(account, new Date(2023, Month.JANUARY, 1));
+		let amount = util.getAccountBalanceOn(
+			account,
+			new Date(2023, Month.JANUARY, 1)
+		);
 		expect(amount).toBe(200);
 
-		amount = util.getAccountBalanceOn(account, new Date(2023, Month.FEBRUARY, 1));
+		amount = util.getAccountBalanceOn(
+			account,
+			new Date(2023, Month.FEBRUARY, 1)
+		);
 		expect(amount).toBe(200);
 
 		amount = util.getAccountBalanceOn(account, new Date(2023, Month.MARCH, 1));
@@ -804,16 +835,28 @@ describe('Test for getAccountBalanceOn', () => {
 		amount = util.getAccountBalanceOn(account, new Date(2023, Month.AUGUST, 1));
 		expect(amount).toBe(800);
 
-		amount = util.getAccountBalanceOn(account, new Date(2023, Month.SEPTEMBER, 1));
+		amount = util.getAccountBalanceOn(
+			account,
+			new Date(2023, Month.SEPTEMBER, 1)
+		);
 		expect(amount).toBe(1100);
 
-		amount = util.getAccountBalanceOn(account, new Date(2023, Month.OCTOBER, 1));
+		amount = util.getAccountBalanceOn(
+			account,
+			new Date(2023, Month.OCTOBER, 1)
+		);
 		expect(amount).toBe(1400);
 
-		amount = util.getAccountBalanceOn(account, new Date(2023, Month.NOVEMBER, 1));
+		amount = util.getAccountBalanceOn(
+			account,
+			new Date(2023, Month.NOVEMBER, 1)
+		);
 		expect(amount).toBe(1400);
 
-		amount = util.getAccountBalanceOn(account, new Date(2023, Month.DECEMBER, 1));
+		amount = util.getAccountBalanceOn(
+			account,
+			new Date(2023, Month.DECEMBER, 1)
+		);
 		expect(amount).toBe(1700);
 	});
 });
@@ -852,7 +895,10 @@ describe('Test for getExpensesIn', () => {
 			id: 1,
 			name: 'Test',
 			userIds: userIds,
-			expenses: [createExpenseOn(1, [Month.JULY]), createExpenseOn(2, [Month.JULY], false)]
+			expenses: [
+				createExpenseOn(1, [Month.JULY]),
+				createExpenseOn(2, [Month.JULY], false)
+			]
 		});
 
 		const util = new AccountBalanceUtil();
@@ -920,7 +966,11 @@ describe('Test for getMonthlyBudgetTransferAmount', () => {
 	});
 });
 
-function createExpenseOn(amount: number, months: Month[], isEnabled: boolean = true) {
+function createExpenseOn(
+	amount: number,
+	months: Month[],
+	isEnabled: boolean = true
+) {
 	const expense = new Expense({
 		id: 0,
 		name: 'Test',
@@ -974,7 +1024,10 @@ function createAccountWithSinglePaymentExpense(month: Month) {
 	});
 }
 
-function createAccountWithPaymentDates(amount: number, paymentDates: PaymentDate[]) {
+function createAccountWithPaymentDates(
+	amount: number,
+	paymentDates: PaymentDate[]
+) {
 	return new Account({
 		id: 1,
 		name: 'Test',

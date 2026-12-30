@@ -1,7 +1,11 @@
 import { dev } from '$app/env';
 import { getRequestEvent } from '$app/server';
 
-import { AUTH_GITHUB_ID, AUTH_GITHUB_SECRET, BETTER_AUTH_SECRET } from '$app/env/private';
+import {
+	AUTH_GITHUB_ID,
+	AUTH_GITHUB_SECRET,
+	BETTER_AUTH_SECRET
+} from '$app/env/private';
 
 import { betterAuth } from 'better-auth';
 import { sveltekitCookies } from 'better-auth/svelte-kit';

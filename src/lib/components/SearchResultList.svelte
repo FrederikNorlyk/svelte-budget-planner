@@ -43,13 +43,18 @@
 		const searchCharacters = ['Backspace', '-', ',', '.'];
 
 		// If you type a letter, a number, or any of searchCharacters, then auto-jump the user into the search field and type the key there.
-		if (/^[a-zA-Z0-9]$/.test(event.key) || searchCharacters.includes(event.key)) {
+		if (
+			/^[a-zA-Z0-9]$/.test(event.key) ||
+			searchCharacters.includes(event.key)
+		) {
 			event.preventDefault();
 			setSearchFieldAsFocus(event.key);
 			return;
 		}
 
-		const validSearchListElements = listElements.filter((element) => element != null);
+		const validSearchListElements = listElements.filter(
+			(element) => element != null
+		);
 
 		if (!validSearchListElements.length) {
 			return;

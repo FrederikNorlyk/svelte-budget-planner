@@ -13,7 +13,8 @@ export class Expense {
 	) {
 		this.record = record;
 		this._paymentDates =
-			record.paymentDates?.map((paymentDate) => new PaymentDate(paymentDate)) ?? [];
+			record.paymentDates?.map((paymentDate) => new PaymentDate(paymentDate)) ??
+			[];
 	}
 
 	public get id() {
@@ -37,7 +38,8 @@ export class Expense {
 	}
 
 	private calculateMonthlyAmount(divideShared: boolean) {
-		const amount = divideShared && this.isShared ? this.amount / 2 : this.amount;
+		const amount =
+			divideShared && this.isShared ? this.amount / 2 : this.amount;
 		if (this.isMonthlyExpense) {
 			return amount;
 		}

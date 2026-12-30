@@ -106,11 +106,16 @@
 	</div>
 
 	<div class="card-primary space-y-2 p-5">
-		<PaymentDatePicker paymentDates={expense?.paymentDates ?? []} disabled={isSaving} />
+		<PaymentDatePicker
+			paymentDates={expense?.paymentDates ?? []}
+			disabled={isSaving}
+		/>
 	</div>
 
 	<ButtonGroup>
-		<button disabled={isSaving} class="btn-primary basis-1/4">{$_('button.save')}</button>
+		<button disabled={isSaving} class="btn-primary basis-1/4">
+			{$_('button.save')}
+		</button>
 
 		{#if expense != null}
 			<DeleteDialog

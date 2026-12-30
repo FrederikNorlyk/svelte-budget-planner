@@ -16,7 +16,7 @@ jobs:
         command:
           - lint
           - check
-          - format:check
+          - fmt:check
 
     steps:
       - uses: actions/checkout@v7

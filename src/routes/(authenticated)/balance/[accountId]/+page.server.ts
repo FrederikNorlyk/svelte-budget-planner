@@ -15,7 +15,10 @@ export const load: PageServerLoad = async (event) => {
 		redirect(303, '/balance');
 	}
 
-	const accounts = await accountClient.listAllExpanded({ ids: [id], expense: { isEnabled: true } });
+	const accounts = await accountClient.listAllExpanded({
+		ids: [id],
+		expense: { isEnabled: true }
+	});
 
 	if (accounts.length === 0) {
 		redirect(303, '/balance');
