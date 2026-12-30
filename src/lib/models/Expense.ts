@@ -26,7 +26,7 @@ export class Expense {
 	}
 
 	public get amount() {
-		return +this.record.amount;
+		return this.record.amount;
 	}
 
 	public get monthlyAmount() {

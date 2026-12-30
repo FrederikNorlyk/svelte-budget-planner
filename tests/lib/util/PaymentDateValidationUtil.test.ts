@@ -68,6 +68,15 @@ describe('Tests for PaymentDateValidationUtil', () => {
 		expect(result).toBe(false);
 	});
 
+	test('Test invalid month values are rejected', () => {
+		expect(PaymentDateValidationUtil.validateCombination([-1])).toBe(false);
+		expect(PaymentDateValidationUtil.validateCombination([12])).toBe(false);
+		expect(PaymentDateValidationUtil.validateCombination([1.5])).toBe(false);
+		expect(PaymentDateValidationUtil.validateCombination([Number.NaN])).toBe(
+			false
+		);
+	});
+
 	test('Test invalid spacing of months', () => {
 		let months = [Month.JANUARY, Month.FEBRUARY];
 		let result = PaymentDateValidationUtil.validateCombination(months);

@@ -16,7 +16,7 @@ export class Settings {
 	}
 
 	public get income() {
-		return +this.record.income;
+		return this.record.income;
 	}
 
 	public set income(value: number) {

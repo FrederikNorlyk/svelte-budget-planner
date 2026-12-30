@@ -1,7 +1,8 @@
 import { AccountClient } from '#lib/server/clients/AccountClient.ts';
 import { resolve } from '$app/paths';
+import type { LayoutServerLoad } from './$types';
 
-export const load = async (event) => {
+export const load: LayoutServerLoad = async (event) => {
 	const session = await event.locals.auth();
 	if (session == null) {
 		throw new Error('Invalid session');

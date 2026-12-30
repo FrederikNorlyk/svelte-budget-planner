@@ -1,6 +1,7 @@
 import { resolve } from '$app/paths';
+import type { LayoutLoad } from './$types';
 
-export const load = async (event) => {
+export const load: LayoutLoad = async (event) => {
 	const tagName = event.params.name;
 
 	return {

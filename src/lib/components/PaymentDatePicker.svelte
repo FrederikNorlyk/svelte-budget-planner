@@ -12,7 +12,9 @@
 
 	let { paymentDates = $bindable(), disabled = false }: Props = $props();
 
-	paymentDates.sort((d1, d2) => d1.month - d2.month);
+	let sortedPaymentDates = $derived(
+		paymentDates.toSorted((d1, d2) => d1.month - d2.month)
+	);
 
 	function onInputRemoved(paymentDate: PaymentDate) {
 		paymentDates = paymentDates.filter((p) => {
@@ -44,7 +46,7 @@
 	</button>
 </div>
 
-{#each paymentDates as paymentDate (paymentDate.id)}
+{#each sortedPaymentDates as paymentDate (paymentDate.id)}
 	<MonthPicker {paymentDate} {disabled} {onInputRemoved} />
 {/each}
 

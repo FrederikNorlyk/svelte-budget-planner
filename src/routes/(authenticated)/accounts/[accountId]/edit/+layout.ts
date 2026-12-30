@@ -1,4 +1,6 @@
-export const load = async (event) => {
+import type { LayoutLoad } from './$types';
+
+export const load: LayoutLoad = async (event) => {
 	const id = +event.params.accountId;
 
 	return {

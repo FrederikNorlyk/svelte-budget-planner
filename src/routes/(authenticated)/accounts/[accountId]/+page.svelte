@@ -21,7 +21,7 @@
 
 	const expensesByTag = $derived(
 		Map.groupBy(
-			[...account.expenses].sort((a, b) =>
+			account.expenses.toSorted((a, b) =>
 				(a.tag ?? '').localeCompare(b.tag ?? '')
 			),
 			(expense) => expense.tag ?? ''

@@ -13,4 +13,4 @@ declare global {
 	}
 }
 
-export {};
+export type AuthSession = NonNullable<Awaited<ReturnType<App.Locals['auth']>>>;

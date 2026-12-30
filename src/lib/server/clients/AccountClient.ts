@@ -140,11 +140,11 @@ export class AccountClient extends DatabaseClient {
 		const records = await this.getDatabase()
 			.query.accounts.findMany({
 				where: sql.join(conditions, sql` AND `),
-				orderBy: (accounts, { asc }) => [asc(accounts.name)],
+				orderBy: (accountTable, { asc }) => [asc(accountTable.name)],
 				with: {
 					expenses: {
 						where: expenseConditions,
-						orderBy: (expenses, { asc }) => [asc(expenses.name)],
+						orderBy: (expenseTable, { asc }) => [asc(expenseTable.name)],
 						with: { paymentDates: true }
 					}
 				}

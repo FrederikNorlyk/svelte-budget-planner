@@ -39,7 +39,7 @@ export const auth = betterAuth({
 			mapProfileToUser(profile) {
 				return {
 					email: profile.email ?? `${profile.id}@github.placeholder.invalid`,
-					githubId: String(profile.id)
+					githubId: profile.id
 				};
 			}
 		}

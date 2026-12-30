@@ -1,15 +1,17 @@
 import { AccountClient } from '#lib/server/clients/AccountClient.ts';
 import { SettingsClient } from '#lib/server/clients/SettingsClient.ts';
 import { redirect } from '@sveltejs/kit';
+import type { Account } from '#lib/models/Account.ts';
+import type { Actions, PageServerLoad } from './$types';
 
-export async function load(event) {
+export const load: PageServerLoad = async (event) => {
 	const session = await event.locals.auth();
 	if (!session) {
-		redirect(303, '/');
+		throw redirect(303, '/');
 	}
 
 	const id = +event.params.accountId;
-	let account = null;
+	let account: Account | null = null;
 
 	if (id !== 0) {
 		const accountClient = new AccountClient(session.user.id);
@@ -18,14 +20,15 @@ export async function load(event) {
 	}
 
 	return {
-		account: account
+		account
 	};
-}
+};
 
-export const actions = {
+export const actions: Actions = {
 	save: async ({ request, params, locals }) => {
 		const data = await request.formData();
-		const name = data.get('name')?.toString();
+		const nameValue = data.get('name');
+		const name = typeof nameValue === 'string' ? nameValue : null;
 		const isShared = data.get('shared') == 'on';
 
 		if (name == null || name.trim().length == 0) {
@@ -37,7 +40,7 @@ export const actions = {
 		const session = await locals.auth();
 
 		if (!session) {
-			redirect(303, '/');
+			throw redirect(303, '/');
 		}
 
 		const id = +params.accountId;
@@ -60,14 +63,14 @@ export const actions = {
 			await client.update(id, { name: name, userIds: userIds });
 		}
 
-		redirect(303, '/accounts');
+		throw redirect(303, '/accounts');
 	},
 
 	delete: async ({ params, locals }) => {
 		const session = await locals.auth();
 
 		if (!session) {
-			redirect(303, '/');
+			throw redirect(303, '/');
 		}
 
 		const client = new AccountClient(session.user.id);
@@ -80,6 +83,6 @@ export const actions = {
 			};
 		}
 
-		redirect(303, '/accounts');
+		throw redirect(303, '/accounts');
 	}
 };

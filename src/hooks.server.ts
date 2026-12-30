@@ -21,7 +21,7 @@ async function authorizationHandle({ event, resolve }: HandleParams) {
 	const session = await event.locals.auth();
 
 	if (session == null) {
-		redirect(303, '/auth/signin');
+		throw redirect(303, '/auth/signin');
 	}
 
 	return resolve(event);
@@ -51,7 +51,7 @@ async function authenticationHandle({ event, resolve }: HandleParams) {
 async function localizationHandle({ event, resolve }: HandleParams) {
 	const lang = event.request.headers.get('accept-language')?.split(',')[0];
 	if (lang) {
-		locale.set(lang);
+		await locale.set(lang);
 	}
 	return resolve(event);
 }
