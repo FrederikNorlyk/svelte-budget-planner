@@ -1,7 +1,7 @@
 import { Month } from '#lib/enums/Month.ts';
 import { Expense } from '#lib/models/Expense.ts';
 import { PaymentDate } from '#lib/models/PaymentDate.ts';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'vite-plus/test';
 
 describe('Tests for the Expense model', () => {
 	test('Test for monthlyAmount', () => {

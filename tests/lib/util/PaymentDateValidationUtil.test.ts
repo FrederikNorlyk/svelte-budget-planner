@@ -1,6 +1,6 @@
 import { Month } from '#lib/enums/Month.ts';
 import PaymentDateValidationUtil from '#lib/util/PaymentDateValidationUtil.ts';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'vite-plus/test';
 
 describe('Tests for PaymentDateValidationUtil', () => {
 	test('Test monthly expense is valid', () => {

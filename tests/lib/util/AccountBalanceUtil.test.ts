@@ -3,7 +3,7 @@ import { Account } from '#lib/models/Account.ts';
 import { Expense } from '#lib/models/Expense.ts';
 import { PaymentDate } from '#lib/models/PaymentDate.ts';
 import { AccountBalanceUtil } from '#lib/util/AccountBalanceUtil.ts';
-import { beforeAll, describe, expect, test, vi } from 'vitest';
+import { beforeAll, describe, expect, test, vi } from 'vite-plus/test';
 
 const userIds: string[] = [];
 
