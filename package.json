@@ -33,7 +33,7 @@
 		"@opentelemetry/api": "^1.10.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"@vercel/otel": "^2.3.0",
-		"better-auth": "^1.7.31",
+		"better-auth": "^1.7.32",
 		"svelte-i18n": "^4.0.1"
 	},
 	"devDependencies": {
