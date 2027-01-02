@@ -28,7 +28,7 @@
 	},
 	"dependencies": {
 		"@floating-ui/dom": "^1.8.1",
-		"@lucide/svelte": "^1.96.0",
+		"@lucide/svelte": "^1.97.0",
 		"@neondatabase/serverless": "^1.2.2",
 		"@opentelemetry/api": "^1.10.0",
 		"@tailwindcss/vite": "^4.3.5",
